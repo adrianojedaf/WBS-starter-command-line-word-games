@@ -18,3 +18,14 @@
 // FR011 — Pass non-letter characters through unchanged.
 // Spaces, punctuation and numbers in the input should appear in the output
 // exactly as given, never shifted.
+
+let args = process.argv.slice(2);
+const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+
+const startGame = () => {
+  if (false) {
+    return;
+  }
+};
+
+startGame();
