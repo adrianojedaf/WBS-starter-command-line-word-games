@@ -112,7 +112,7 @@ function printResult() {
 
 function startGame() {
   if (!args[0]) {
-    console.log("You have to write something.");
+    console.log("Please write something.");
     return;
   }
 
