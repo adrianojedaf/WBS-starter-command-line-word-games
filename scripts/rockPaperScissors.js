@@ -14,3 +14,45 @@
 // FR008 — Reject an invalid or missing move.
 // If no move is given, or it isn't one of rock, paper or scissors, print a
 // usage message instead of letting the program crash or silently guess.
+
+let args = process.argv.slice(2);
+const options = ['rock', 'paper', 'scissors'];
+const userMove = args[0]?.toLowerCase(); //shorter version for:
+// const userMove = args.length !== 0 ? args[0].toLowerCase() : null;
+let computerMove = '';
+let result;
+
+const isValidMove = () => {
+  let userChoiceInOptions = options.includes(userMove);
+  return userChoiceInOptions;
+};
+
+const setComputerMove = () => {
+  let randomNumber = Math.floor(Math.random() * options.length);
+  computerMove = options[randomNumber];
+};
+
+const setWinner = (a, b) => {
+  if (a == b ) {
+    result = 'It is a tie!';
+  } else if (a == 'rock' && b == 'scissors' || a == 'paper' && b == 'rock' || a == 'scissors' && b == 'paper') {
+    result = 'You win!'
+  } else {
+    result = 'Computer wins!'
+  }
+
+  return result;
+}
+
+const startGame = () => {
+  if (!isValidMove()) {
+    console.log('Enter 1 valid option: rock, paper or scissors.');
+    return
+  }
+
+  setComputerMove();
+  setWinner(userMove, computerMove);
+  console.log(`You chose ${userMove}. Computer chose ${computerMove}. ${result}`);
+};
+
+startGame();
