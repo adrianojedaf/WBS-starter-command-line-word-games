@@ -88,9 +88,8 @@ function mutateThirdCase(word) {
   let mutatedWord = word + "way";
   return mutatedWord;
 }
-
-function isNumber(character) {
-  return Number(character);
+function isNumber(word) {
+  return Number.isFinite(Number(word));
 }
 
 function isSymbol(character) {
