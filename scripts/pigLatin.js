@@ -21,8 +21,11 @@
 // Punctuation and numbers in the input should appear in the output exactly as
 // given, not translated or dropped.
 
-let args = process.argv.slice(2);
-console.log(args);
+let args = process.argv
+  .slice(2)
+  .join(' ')
+  .split(' ');
+
 const mutatedArgs = [];
 let finalSentence;
 
