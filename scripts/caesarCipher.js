@@ -25,8 +25,6 @@ let shiftNumber = Number(args[1]);
 let sentenceArr = args[0].split(' ');
 let resultArr = [];
 
-console.log(alphabet.length);
-
 function checkArguments(arg1, arg2) {
   const num = Number(arg2);
 
@@ -43,8 +41,15 @@ function convertWords() {
 
     for (letter of word) {
       const originalletterIndex = alphabet.indexOf(letter);
-      const newletter = alphabet.charAt(originalletterIndex + shiftNumber);
-      newWord += newletter;
+      const newletterIndex = originalletterIndex + shiftNumber;
+
+      if (newletterIndex <= alphabet.length - 1) {
+        const newletter = alphabet.charAt(originalletterIndex + shiftNumber);
+        newWord += newletter;
+      } else {
+        const newletter = alphabet.charAt(newletterIndex - alphabet.length);
+        newWord += newletter;
+      }
     }
 
     resultArr.push(newWord);
