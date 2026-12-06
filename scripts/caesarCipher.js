@@ -22,10 +22,22 @@
 let args = process.argv.slice(2);
 const alphabet = 'abcdefghijklmnopqrstuvwxyz';
 
+function checkArguments(arg1, arg2) {
+  const num = Number(arg2);
+
+  if (typeof arg1 === 'string' && arg1 !== '' && arg2 !== undefined && arg2 !== '' && Number.isInteger(num)) {
+    return true;
+  } else {
+    return false;
+  }
+}
+
 const startGame = () => {
-  if (false) {
+  if (!checkArguments(args[0], args[1])) {
+    console.log('Enter a string and a number');
     return;
   }
+  console.log(args[0]); //test
 };
 
 startGame();
