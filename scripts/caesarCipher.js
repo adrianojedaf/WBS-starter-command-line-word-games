@@ -21,6 +21,11 @@
 
 let args = process.argv.slice(2);
 const alphabet = 'abcdefghijklmnopqrstuvwxyz';
+let shiftNumber = Number(args[1]);
+let sentenceArr = args[0].split(' ');
+let resultArr = [];
+
+console.log(alphabet.length);
 
 function checkArguments(arg1, arg2) {
   const num = Number(arg2);
@@ -32,12 +37,31 @@ function checkArguments(arg1, arg2) {
   }
 }
 
+function convertWords() {
+  for (word of sentenceArr) {
+    let newWord = '';
+
+    for (letter of word) {
+      const originalletterIndex = alphabet.indexOf(letter);
+      const newletter = alphabet.charAt(originalletterIndex + shiftNumber);
+      newWord += newletter;
+    }
+
+    resultArr.push(newWord);
+  }
+}
+
+function getResult(arr) {
+  return arr.join(' ');
+}
+
 const startGame = () => {
   if (!checkArguments(args[0], args[1])) {
     console.log('Enter a string and a number');
     return;
   }
-  console.log(args[0]); //test
+  convertWords();
+  console.log('Result:', getResult(resultArr));
 };
 
 startGame();
