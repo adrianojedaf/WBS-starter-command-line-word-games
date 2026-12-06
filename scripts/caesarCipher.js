@@ -43,6 +43,11 @@ function convertWords() {
       const originalletterIndex = alphabet.indexOf(letter);
       const newletterIndex = originalletterIndex + shiftNumber;
 
+      if (originalletterIndex === -1) {
+        newWord += letter;
+        continue;
+      }
+
       if (newletterIndex <= alphabet.length - 1) {
         const newletter = alphabet.charAt(originalletterIndex + shiftNumber);
         newWord += newletter;
